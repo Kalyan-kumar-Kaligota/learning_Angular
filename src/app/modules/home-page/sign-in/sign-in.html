@@ -1,0 +1,56 @@
+<div class="signIn-page-container">
+<div class="Sign-ip-container">
+  <div class="signIn-header-title"> Create Account </div>
+  <div class="signIn-subTitle"> Work smarter with great teams. </div>
+  <form class="signIn-form">
+    @for (item of fieldConfigs(); track item.key) {
+    <mat-form-field appearance="outline" class="glass-field">
+      <mat-icon matPrefix class="prefix-icon">{{item.icon}}</mat-icon>
+      <input matInput [id]="'field-'+item.key" [type]="item.type === 'password'
+        ? (item.hide ? 'password' : 'text') : item.type" [value]="getFieldValue(item.key)"
+        (input)="updateField( item.key, $any($event.target).value )" class="input-box-section"
+        placeholder="{{item.label}}">
+      @if (item.type === 'password') {
+      <button mat-icon-button matSuffix type="button" (click)="togglePassword(item.key)">
+        <mat-icon matSuffix class="suffix-icon"> {{ !item.hide ? 'visibility_off' : 'visibility' }} </mat-icon>
+      </button>
+      }
+    </mat-form-field>
+    }
+  </form>
+
+  <section class="check-conditions-section">
+    <mat-checkbox class="services-policy-section" [checked]="isCheck()" (change)="isCheck.set($event.checked)"></mat-checkbox>
+    <div>I aggre to the <span class="terms-of-service">Terms of Service</span> and <span class="privacy-policy"> Privacy
+        Policy</span>
+    </div>
+  </section>
+
+  <div class="create-button-section">
+    <button mat-raised-button class="create-account-btn"  [disabled]="!isFormValid()" (click)="logIn()">Sign IN</button>
+  </div>
+
+  <div class="social-login-section">
+    <div class="divider">
+      <span class="line"></span>
+      <span class="text">Or continue with <a href="/signup" class="signin-page">Sign-Up</a></span>
+      <span class="line"></span>
+    </div>
+
+    <div class="social-buttons">
+      <button mat-stroked-button class="social-btn">
+        <img src="/google.svg" alt="Google">
+      </button>
+
+      <button mat-stroked-button class="social-btn">
+        <img src="/microsort.svg" alt="Microsoft">
+      </button>
+
+      <button mat-stroked-button class="social-btn">
+        <img src="/apple.svg" alt="Apple">
+      </button>
+    </div>
+
+  </div>
+</div>
+</div>

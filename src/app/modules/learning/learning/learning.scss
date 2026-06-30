@@ -1,0 +1,44 @@
+.learning-container {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+
+  .learning-header-section {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .learning-section-main {
+    flex: 1;
+    overflow: auto;
+    .qr-code-ngzorro-section {
+        padding-block: 2.5rem;
+    }
+
+    .material-icons-styling {
+      margin: 2rem;
+
+      .flight-section {
+        top: -10px;
+        left: -5px;
+
+        .flight {
+          height: 16px;
+          width: 16px;
+          font-size: 16px;
+
+        }
+      }
+    }
+  }
+
+  .learning-footer-section {
+    flex-shrink: 0;
+    width: 100%;
+    padding: 1.5rem 1rem;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+}
